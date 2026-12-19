@@ -46,6 +46,19 @@
           <div class="video neon-frame">
             <video appAutoplayInView [src]="block.src" loop muted playsinline controls preload="none"></video>
           </div>
+        } @else if (block.type === 'gallery') {
+          <div class="gallery" [class.single]="block.images.length === 1">
+            @for (img of block.images; track img.src) {
+              <figure class="shot neon-frame">
+                <a [href]="img.src" target="_blank" rel="noopener noreferrer">
+                  <img [src]="img.src" [alt]="img.alt" loading="lazy" decoding="async" />
+                </a>
+                @if (img.caption) {
+                  <figcaption>{{ img.caption }}</figcaption>
+                }
+              </figure>
+            }
+          </div>
         } @else if (block.type === 'summary') {
           <p class="summary" [innerHTML]="block.html"></p>
         }

@@ -182,7 +182,14 @@ export type ProjectBlock =
   | { type: 'flow'; steps: string[] }
   | { type: 'tree'; text: string }
   | { type: 'video'; src: string }
+  | { type: 'gallery'; images: Shot[] }
   | { type: 'summary'; html: string };
+
+export interface Shot {
+  src: string;
+  alt: string;
+  caption?: string;
+}
 
 export interface Project {
   id: string;

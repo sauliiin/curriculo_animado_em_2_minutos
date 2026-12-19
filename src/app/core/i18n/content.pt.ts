@@ -59,20 +59,36 @@ export const CONTENT_PT: SiteContent = {
       all: 'Ver todos os projetos →',
       items: [
         {
+          id: 'voto-assistente',
+          title: 'Voto Assistente',
+          metric: 'Do auto ao voto em .docx',
+          text: 'Busca os autos no sistema de fiscalização com o login do servidor, lê os PDFs, calcula os prazos e compara a defesa com os precedentes antes de a IA escrever a fundamentação.',
+          tags: ['Angular 22', 'FastAPI', 'AWS Lambda', 'LLM'],
+          link: { label: 'Site', href: 'https://sauliiin.github.io/voto-assistente/' },
+        },
+        {
+          id: 'jurisprudencia',
+          title: 'OmniAI · Jurisprudência',
+          metric: '13.365 decisões · 16.165 autos',
+          text: 'Pipeline diário em Python no ECS Fargate e site com busca por significado, RAG e um agente de IA que cita as fontes, com FastAPI serverless na AWS.',
+          tags: ['Python', 'FastAPI', 'AWS', 'RAG'],
+          link: { label: 'omniailab.com.br', href: 'https://omniailab.com.br' },
+        },
+        {
+          id: 'assistente-offline',
+          title: 'Assistente de Jurisprudência offline',
+          metric: 'LLM local · sem API paga',
+          text: 'Busca híbrida (BM25 + rede neural, fusão RRF) e Qwen3.5 9B rodando na GPU integrada via llama.cpp, com as citações conferidas em código.',
+          tags: ['Python', 'RAG', 'llama.cpp', 'Vulkan'],
+          link: { label: 'GitHub', href: 'https://github.com/sauliiin/AI-assistente-de-jurisprudencia' },
+        },
+        {
           id: 'omnistream',
           title: 'OmniStream',
           metric: 'APK de 3,3 MB · abre em ~340 ms',
           text: 'Produto open source em Android TV, Android, web e desktop. Apps em Kotlin/Compose com player próprio sobre o Media3 e versão web em Angular 22.',
           tags: ['Kotlin', 'Jetpack Compose', 'Angular 22', 'Electron'],
           link: { label: 'openstream.com.br', href: 'https://openstream.com.br' },
-        },
-        {
-          id: 'jurisprudencia',
-          title: 'Pipeline de Decisões Administrativas',
-          metric: '449+ sessões · 12 mil+ votos',
-          text: 'Pipeline em Python com 3 estágios paralelos ligados por filas, leitura de PDF, DOCX e Google Docs, OCR e site de busca com SQLite FTS5.',
-          tags: ['Python', 'SQLite FTS5', 'OCR', 'Google Drive API'],
-          link: { label: 'GitHub', href: 'https://github.com/sauliiin/jurisprudencia-juntas' },
         },
         {
           id: 'dashboard',
@@ -263,7 +279,8 @@ export const CONTENT_PT: SiteContent = {
           highlights: [
             'Sistema web de controle de votação em tempo real (JavaScript e Firebase) para sessões de julgamento administrativo, com perfis de acesso para relatores, secretaria e administradores.',
             'Painel web de planejamento de férias e trabalho híbrido da equipe, com regras de negócio para escala de substitutos e sincronização em tempo real.',
-            'Pipeline em Python com processamento concorrente (filas e workers) que indexa, baixa e classifica as decisões de mais de 449 sessões de julgamento, com busca de texto completo em SQLite.',
+            'Pipeline em Python com processamento concorrente (filas e workers) que indexa, baixa e classifica as decisões de mais de 449 sessões de julgamento, publicadas no OmniAI (omniailab.com.br) com busca por IA, RAG e um agente, em FastAPI serverless na AWS.',
+            'Voto Assistente (Angular 22 + FastAPI no AWS Lambda): busca os autos no sistema de fiscalização, lê os PDFs, calcula os prazos e compara a defesa com os precedentes antes de a IA redigir a fundamentação.',
             'Extração automatizada de dados de autos de infração a partir de PDFs, com até 16 workers em paralelo, alimentando um painel de análise com mais de 38 mil registros.',
           ],
         },
@@ -351,6 +368,199 @@ export const CONTENT_PT: SiteContent = {
     back: '← Voltar para o Início',
     others: 'Outros',
     projects: [
+      {
+        id: 'voto-assistente',
+        nav: 'Voto Assistente',
+        title: 'Voto Assistente: do auto de infração ao voto pronto',
+        tags: ['Angular 22', 'TypeScript', 'Python', 'FastAPI', 'AWS Lambda', 'curl_cffi', 'pdfplumber', 'LLM'],
+        links: [
+          { label: 'Site', href: 'https://sauliiin.github.io/voto-assistente/' },
+          { label: 'GitHub', href: 'https://github.com/sauliiin/voto-assistente' },
+        ],
+        blocks: [
+          {
+            type: 'p',
+            html: 'Ferramenta que ajuda o relator das Juntas a redigir o voto de 1ª instância. O servidor da prefeitura entra com o próprio login do sistema de fiscalização; o site busca os autos citados no processo, lê os PDFs, calcula os prazos, compara a defesa com os precedentes e entrega o voto em Word para revisão.',
+          },
+          {
+            type: 'gallery',
+            images: [
+              {
+                src: 'assets/shots/voto-acesso.webp',
+                alt: 'Janela inicial do Voto Assistente perguntando se o acesso é de servidor ou de usuário externo',
+                caption: 'Acesso de servidor (busca automática no sistema) ou de usuário externo (envia os PDFs).',
+              },
+              {
+                src: 'assets/shots/voto-processo.webp',
+                alt: 'Seção Dados do processo com relator, protocolo, solicitante e assunto extraídos do texto colado',
+                caption: 'O texto colado do processo vira campos; os números dos autos são validados.',
+              },
+              {
+                src: 'assets/shots/voto-precedentes.webp',
+                alt: 'Resumo dos precedentes do mesmo pedido e da mesma infração, com os argumentos mais comuns',
+                caption: 'Precedentes do mesmo pedido e da mesma infração, com a taxa de acolhimento por argumento.',
+              },
+              {
+                src: 'assets/shots/voto-merito.webp',
+                alt: 'Seção de mérito com a fundamentação escrita pela IA e editável pelo relator',
+                caption: 'Fundamentação escrita pela IA num texto único, que o relator edita.',
+              },
+            ],
+          },
+          { type: 'heading', text: 'Fluxo' },
+          {
+            type: 'flow',
+            steps: [
+              'Dados do processo',
+              'Login OIDC no sistema de fiscalização',
+              'Autos e relatórios de vistoria em paralelo',
+              'Leitura dos PDFs (autos_pbh)',
+              'Prazos calculados em código',
+              'Precedentes comparados em código',
+              'Fundamentação pela IA, conferida',
+              'Voto em .docx',
+            ],
+          },
+          { type: 'heading', text: 'Destaques técnicos' },
+          {
+            type: 'list',
+            items: [
+              '<strong>Integração sem navegador:</strong> login OIDC com PKCE no sistema da prefeitura usando <code>curl_cffi</code>, que passa pela CDN imitando o Chrome. O login vale só para aquela requisição: a API não grava nem registra a senha.',
+              '<strong>Pacote Python próprio (<code>autos_pbh</code>):</strong> lê os PDFs do sistema novo e do legado (infração, lei, prazos de defesa e de cumprimento, fiscal e considerações) com tipagem estrita no mypy e testes com PDFs sintéticos.',
+              '<strong>Menos tokens, mais controle:</strong> os precedentes do mesmo pedido e da mesma infração são comparados em código; só os argumentos com precedente igual vão para o modelo. O texto é conferido em código e reescrito se contradisser a decisão.',
+              '<strong>Prazos em código:</strong> tempestividade e prorrogação em dias corridos, com fim em dia útil, seguindo o manual das Juntas.',
+              '<strong>Front-end:</strong> Angular 22 com signals, sem zone.js, e testes no Vitest. O .docx é montado no navegador a partir de um modelo Word.',
+              '<strong>AWS:</strong> função Lambda própria atrás do CloudFront, com CORS restrito ao site e limite de 1 requisição por segundo nas rotas com IA.',
+            ],
+          },
+          {
+            type: 'summary',
+            html: '<strong>Em resumo:</strong> regras de negócio jurídicas viraram código testável, e a IA entra só onde agrega: no texto, sempre conferido e editável pelo relator.',
+          },
+        ],
+      },
+      {
+        id: 'jurisprudencia',
+        nav: 'OmniAI',
+        title: 'OmniAI · Jurisprudência: acervo de decisões com IA',
+        tags: ['Python', 'FastAPI', 'AWS Lambda', 'CloudFront', 'RAG', 'Tool calling', 'MCP', 'NumPy', 'SQLite FTS5'],
+        links: [
+          { label: 'omniailab.com.br', href: 'https://omniailab.com.br' },
+          { label: 'GitHub (site e API)', href: 'https://github.com/sauliiin/jurisprudencia-juntas' },
+          { label: 'GitHub (extrator)', href: 'https://github.com/sauliiin/jurisprudencia-extrator' },
+        ],
+        blocks: [
+          {
+            type: 'p',
+            html: 'Site público que reúne as decisões das Juntas Integradas de Julgamento Fiscal de Belo Horizonte. Um pipeline em Python coleta e organiza os votos todos os dias; o site permite buscar pelo sentido, perguntar ao Entendimento das Juntas e pedir análises a um agente de IA que cita cada fonte.',
+          },
+          {
+            type: 'list',
+            items: [
+              '<strong>13.365</strong> decisões de 1ª e 2ª instância',
+              '<strong>16.165</strong> autos de infração relacionados',
+              'Pareceres técnicos e legislação municipal divididos por artigo',
+              'Nome do autuado mascarado antes da publicação',
+            ],
+          },
+          {
+            type: 'gallery',
+            images: [
+              {
+                src: 'assets/shots/omni-busca.webp',
+                alt: 'Página inicial do OmniAI com a busca por significado e as contagens do acervo',
+                caption: 'Busca por significado com uma rede neural treinada do zero, rodando no navegador.',
+              },
+              {
+                src: 'assets/shots/omni-pergunte.webp',
+                alt: 'Pergunte ao Entendimento: a IA responde citando o tópico do Vade Mecum',
+                caption: 'Pergunte ao Entendimento: RAG sobre o Vade Mecum das Juntas, com o tópico citado.',
+              },
+              {
+                src: 'assets/shots/omni-agente.webp',
+                alt: 'Agente respondendo com a contagem exata de decisões por resultado',
+                caption: 'Agente: escolhe as consultas e responde com contagens exatas tiradas dos dados.',
+              },
+            ],
+          },
+          { type: 'heading', text: '1. Extrator (pipeline de dados)' },
+          {
+            type: 'flow',
+            steps: [
+              'Google Drive (~22 mil arquivos)',
+              'Download e leitura (PDF, Word, Docs, OCR)',
+              'Filtro: só decisões',
+              'Autos de infração citados',
+              'Lei e infração de cada auto',
+              'Máscara do autuado',
+              'Índice publicado',
+            ],
+          },
+          {
+            type: 'list',
+            items: [
+              'Três estágios concorrentes ligados por filas (indexação, download e leitura), com sincronização incremental: só o que mudou no Drive é lido de novo.',
+              'Roda todo dia às 3h num contêiner no <strong>ECS Fargate</strong> agendado pelo EventBridge e publica o acervo atualizado.',
+              'Testes sem rede: Drive, fonte de autos e leitura de PDF são substituídos por versões falsas.',
+            ],
+          },
+          { type: 'heading', text: '2. IA no navegador' },
+          {
+            type: 'p',
+            html: 'Uma rede neural pequena, treinada do zero em NumPy com as próprias decisões, aproxima os votos que tratam do mesmo assunto: <strong>86%</strong> de acerto ao indicar a infração; <strong>81%</strong> dos casos semelhantes sugeridos tratam da mesma infração. Os pesos, em 8 bits, rodam no navegador do visitante.',
+          },
+          { type: 'heading', text: '3. Pergunte e Agente' },
+          {
+            type: 'list',
+            items: [
+              '<strong>Pergunte:</strong> a IA responde só com base no Entendimento das Juntas e mostra o trecho usado para conferir.',
+              '<strong>Agente:</strong> laço de tool calling escrito à mão, com 4 ferramentas somente leitura, limite de passos e de tempo em código e modelo reserva. As mesmas ferramentas existem como servidor <strong>MCP</strong>.',
+              'Os números vêm dos dados, não do modelo, e as citações são conferidas em código.',
+            ],
+          },
+          { type: 'heading', text: '4. Na AWS' },
+          {
+            type: 'p',
+            html: 'API em <strong>FastAPI</strong> no Lambda (Graviton) atrás do CloudFront, S3 privado, Route 53 e ACM, tudo descrito em CloudFormation/SAM e publicado pelo GitHub Actions via OIDC, sem chaves guardadas. Testes com pytest (99% de cobertura) e ruff na CI.',
+          },
+          {
+            type: 'summary',
+            html: '<strong>Em resumo:</strong> engenharia de dados, IA treinada do zero, LLM com ferramentas e infraestrutura serverless, num produto em uso pelas Juntas.',
+          },
+        ],
+      },
+      {
+        id: 'assistente-offline',
+        nav: 'Assistente offline',
+        title: 'Assistente de Jurisprudência: IA local, sem internet',
+        tags: ['Python', 'NumPy', 'BM25', 'RRF', 'RAG', 'llama.cpp', 'Vulkan', 'PyInstaller'],
+        links: [{ label: 'GitHub', href: 'https://github.com/sauliiin/AI-assistente-de-jurisprudencia' }],
+        blocks: [
+          {
+            type: 'p',
+            html: 'A mesma pergunta, respondida sem internet e sem API paga: a busca e o modelo de linguagem rodam no computador do usuário. Cada resposta cita o Entendimento das Juntas, a legislação, os pareceres e as decisões usadas.',
+          },
+          {
+            type: 'gallery',
+            images: [
+              {
+                src: 'assets/shots/assistente-offline.webp',
+                alt: 'Assistente offline respondendo se órgão público pode ser autuado, com as fontes citadas',
+                caption: 'Resposta gerada pelo Qwen3.5 9B local, com as fontes numeradas.',
+              },
+            ],
+          },
+          {
+            type: 'list',
+            items: [
+              'Busca híbrida: BM25 por decisão, BM25 por trecho e a rede neural do acervo, fundidas com RRF.',
+              'Qwen3.5 9B via llama.cpp na GPU integrada (Vulkan), com fallback para CPU.',
+              'Contagens exatas vêm dos dados; o programa confere se cada citação existe.',
+              'Executáveis para Windows e Linux gerados pelo GitHub Actions a cada tag.',
+            ],
+          },
+        ],
+      },
       {
         id: 'dashboard',
         nav: 'Dashboard',
@@ -464,143 +674,6 @@ export const CONTENT_PT: SiteContent = {
           {
             type: 'summary',
             html: '<strong>Em resumo:</strong> o Python coleta e enriquece os dados; o CSV é a interface entre as duas partes; e o JavaScript faz toda a análise e visualização localmente no navegador.',
-          },
-        ],
-      },
-      {
-        id: 'jurisprudencia',
-        nav: 'Jurisprudência',
-        title: 'Acervo Pesquisável de Decisões das Juntas',
-        tags: ['Python', 'Google Drive API', 'SQLite FTS5', 'Tesseract OCR', 'GitHub Pages'],
-        links: [{ label: 'GitHub', href: 'https://github.com/sauliiin/jurisprudencia-juntas' }],
-        blocks: [
-          {
-            type: 'p',
-            html: 'Este projeto cria e publica um acervo pesquisável de decisões das Juntas de Julgamento Fiscal de Belo Horizonte. Ele coleta votos no Google Drive, complementa as informações consultando o SIF e disponibiliza decisões e pareceres em um site público.',
-          },
-          { type: 'video', src: 'assets/videos/juris.webm' },
-          { type: 'p', html: 'Atualmente, o índice contém aproximadamente:' },
-          {
-            type: 'list',
-            items: ['Decisões de mais de 449 sessões de julgamento', '12.178 votos', '314 pareceres', '69 MB de dados textuais sobre votos'],
-          },
-          { type: 'heading', text: 'Visão geral do fluxo principal' },
-          {
-            type: 'flow',
-            steps: [
-              'Google Drive',
-              'Download e extração de texto',
-              'Identificação das decisões e dos autos',
-              'Consulta dos autos no SIF',
-              'Classificação por lei e infração',
-              'Índice SQLite e arquivos JSONL',
-              'Site público de pesquisa',
-            ],
-          },
-          { type: 'heading', text: '1. Coleta dos votos' },
-          {
-            type: 'p',
-            html: 'O núcleo do projeto é o script <strong>baixar_e_organizar_por_ato.py</strong>. Ele procura no Google Drive:',
-          },
-          {
-            type: 'list',
-            items: [
-              'Pastas <code>SESSÃO NNN</code>, relativas à primeira instância.',
-              'Pastas com variações de <code>Votos dos Relatores</code>, relativas à segunda instância.',
-            ],
-          },
-          { type: 'p', html: 'São aceitos: PDF, Google Docs, DOCX e DOC.' },
-          {
-            type: 'p',
-            html: 'O acesso ao Drive usa OAuth em modo somente leitura. Arquivos como <code>credentials.json</code> e <code>token.json</code> ficam locais e são ignorados pelo Git.',
-          },
-          {
-            type: 'p',
-            html: 'O processamento é concorrente e dividido em filas: <code>indexadores → downloaders → organizadores</code>. Isso permite trabalhar com milhares de documentos sem precisar esperar uma etapa inteira terminar antes de iniciar a seguinte.',
-          },
-          { type: 'heading', text: '2. Identificação das decisões' },
-          {
-            type: 'p',
-            html: 'Depois de extrair o texto, o sistema verifica se o documento realmente é uma decisão. Ele descarta, por exemplo: atas de sessão, controles de votação, documentos genéricos, arquivos sem a expressão "DISPOSITIVO DA DECISÃO" e arquivos cujo texto não pôde ser extraído.',
-          },
-          {
-            type: 'p',
-            html: 'Para cada decisão válida, são extraídos: Protocolo, Assunto, Instância, Números dos autos e o Texto integral da decisão.',
-          },
-          { type: 'heading', text: '3. Consulta ao SIF' },
-          {
-            type: 'p',
-            html: 'Para cada auto encontrado, o pipeline consulta o SIF e lê o PDF correspondente. Do auto são extraídos dados como: Número e tipo do auto, Autuado, Infração, Dispositivo legal transgredido, Local da constatação e Lei aplicável.',
-          },
-          { type: 'p', html: 'Esses dados permitem organizar fisicamente os votos desta forma:' },
-          {
-            type: 'tree',
-            text: 'pdfs_por_lei_e_ato/\n├── 1a_instancia/\n│   └── LEI 8616-03/\n│       └── DEIXAR DE CONSERVAR O PASSEIO/\n└── 2a_instancia/\n    └── ...',
-          },
-          {
-            type: 'p',
-            html: 'Um voto pode aparecer em mais de uma pasta quando contém autos relacionados a leis ou infrações diferentes. O arquivo <code>assuntos.csv</code> também registra uma visão tabular com protocolo, assunto e atos.',
-          },
-          { type: 'heading', text: '4. Acervo público' },
-          {
-            type: 'p',
-            html: 'O script <strong>preparar_acervo_publico.py</strong> transforma o material coletado no índice utilizado pelo site. Diferentemente da organização por lei e ato, o acervo público mantém apenas uma cópia de cada voto e produz dois formatos:',
-          },
-          {
-            type: 'list',
-            items: [
-              '<code>indice_busca.db</code>: banco SQLite com FTS5 para busca local rápida.',
-              '<strong>votos.jsonl</strong>: índice estático publicado no GitHub Pages.',
-            ],
-          },
-          {
-            type: 'p',
-            html: 'Cada linha do JSONL contém uma decisão completa, incluindo texto, autos, metadados e links públicos do Drive. O processamento pode ser incremental: o arquivo <code>marco_atualizacao.json</code> registra o último estado processado, e o Drive é consultado somente por arquivos novos ou modificados.',
-          },
-          { type: 'heading', text: '5. Pareceres' },
-          {
-            type: 'p',
-            html: 'O script <strong>preparar_pareceres.py</strong> mantém um acervo separado de pareceres. Além da extração normal de texto, ele suporta OCR com Tesseract para PDFs digitalizados, imagens incorporadas em DOCX e documentos sem camada de texto. O resultado é publicado em <code>pareceres.jsonl</code>.',
-          },
-          { type: 'heading', text: '6. Site de busca' },
-          {
-            type: 'p',
-            html: 'O site fica em <code>site_publico/index.html</code> (o index da raiz apenas redireciona para ele). A interface permite:',
-          },
-          {
-            type: 'list',
-            items: [
-              'Buscar uma expressão exata ou todas as palavras informadas.',
-              'Filtrar por primeira/segunda instância e por mês/ano.',
-              'Ver trechos com os termos destacados.',
-              'Visualizar o documento pelo Google Drive e consultar informações dos autos.',
-              'Alternar para a busca de pareceres.',
-            ],
-          },
-          {
-            type: 'p',
-            html: 'O frontend possui dois modos: no GitHub Pages ele carrega todo o <code>votos.jsonl</code> e pesquisa no navegador. Num Servidor local usa a API de <code>site_server.py</code> e o SQLite FTS5. O modo estático simplifica a hospedagem, mas tem um custo: o navegador precisa baixar aproximadamente 69 MB de votos antes de pesquisar.',
-          },
-          { type: 'heading', text: '7. Atualização e publicação' },
-          {
-            type: 'p',
-            html: 'O script <strong>atualizar_tudo.sh</strong> automatiza a operação: organiza novos votos por lei e ato, atualiza o acervo público, reaplica os links do Drive e atualiza os pareceres. Em seguida faz <code>git add</code>, <code>commit</code> e <code>push</code>. Portanto, esse script não é apenas local: executá-lo pode publicar alterações diretamente no repositório remoto.',
-          },
-          { type: 'heading', text: 'Tecnologias usadas' },
-          {
-            type: 'list',
-            items: [
-              'Python, Google Drive API e OAuth',
-              'Requests e BeautifulSoup para o SIF',
-              'pdfplumber para PDFs, docx2txt para DOCX, LibreOffice para DOC antigo',
-              'Tesseract para OCR',
-              'SQLite com FTS5',
-              'HTML, CSS e JavaScript puro, GitHub Pages',
-            ],
-          },
-          {
-            type: 'summary',
-            html: '<strong>Em resumo:</strong> o projeto é uma combinação de coletor documental, extrator de informações jurídicas, classificador, mecanismo de busca e site público. O pipeline pesado roda localmente; o resultado final é versionado como JSONL e pode ser servido sem backend.',
           },
         ],
       },

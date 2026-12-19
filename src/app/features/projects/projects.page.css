@@ -232,7 +232,48 @@ p,
   background: #000;
 }
 
-:host-context(body.cyberpunk-theme) :is(.project, .summary, .video, .tree) {
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin: 1.8rem 0;
+}
+
+.gallery.single {
+  grid-template-columns: 1fr;
+}
+
+.shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.shot a {
+  display: block;
+}
+
+.shot a:focus-visible {
+  outline: 2px solid var(--project-accent);
+  outline-offset: -2px;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot figcaption {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+:host-context(body.cyberpunk-theme) :is(.project, .summary, .video, .tree, .shot) {
   border-radius: 0;
 }
 

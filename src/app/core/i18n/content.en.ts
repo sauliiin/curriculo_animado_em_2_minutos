@@ -35,7 +35,7 @@ export const CONTENT_EN: SiteContent = {
     snapshot: {
       title: 'In 30 seconds',
       summary:
-        'Full stack and Python back-end developer, experienced in building websites, web systems, APIs, data pipelines and mobile apps. I bring an unusual background: 6 years as a lawyer and almost 8 years at the City Hall of Belo Horizonte, first as a systems analyst and, since 2022, also as a web developer, building the systems I used to specify. This combination lets me turn complex business rules into reliable software. <strong>Fluent English.</strong>',
+        'Full Stack Developer with solid experience building web applications, RESTful APIs and high-performance data pipelines using Python (FastAPI, Flask), TypeScript, Angular, Node.js and SQL (MySQL, SQLite). Strong background in concurrent processing, automation/ETL, data extraction (OCR) and applied AI solutions (agents with tool calling and MCP, RAG, hybrid search, local LLMs), plus hands-on experience with AWS serverless, Terraform, Docker, CI/CD and observability (CloudWatch, Grafana/Loki).<br /><br />Graduated in Computer Science, Systems Analysis and Development, and Law, I combine scalable technical delivery with over 6 years of experience in business analysis, requirements (Scrum) and team leadership, translating complex rules into efficient software, as in the process redesign that cut average judgment time from 90 to 30 days. <strong>Fluent English.</strong>',
       stats: [
         { value: 8, prefix: '~', suffix: ' years', label: 'at Belo Horizonte City Hall, from analyst to developer' },
         { value: 15, label: 'people on the multidisciplinary team I led' },

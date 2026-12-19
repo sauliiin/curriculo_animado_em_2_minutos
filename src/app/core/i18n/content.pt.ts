@@ -35,7 +35,7 @@ export const CONTENT_PT: SiteContent = {
     snapshot: {
       title: 'Em 30 segundos',
       summary:
-        'Desenvolvedor full stack e back-end Python, com experiência na criação de sites, sistemas web, APIs, pipelines de dados e apps mobile. Trago uma trajetória pouco comum: 6 anos como advogado e quase 8 anos na Prefeitura de Belo Horizonte, primeiro como analista de sistemas e, desde 2022, também como desenvolvedor web, construindo os sistemas que antes especificava. Essa combinação me permite traduzir regras de negócio complexas em software confiável. <strong>Inglês fluente.</strong>',
+        'Desenvolvedor Full Stack com experiência sólida na construção de aplicações web, APIs RESTful e pipelines de dados de alta performance utilizando Python (FastAPI, Flask), TypeScript, Angular, Node.js e SQL (MySQL, SQLite). Forte atuação em processamento concorrente, automação/ETL, extração de dados (OCR) e soluções com IA aplicada (agentes com tool calling e MCP, RAG, busca híbrida, LLMs locais), além de vivência com AWS serverless, Terraform, Docker, CI/CD e observabilidade (CloudWatch, Grafana/Loki).<br /><br />Graduado em Ciência da Computação, Análise e Desenvolvimento de Sistemas e em Direito, combino entregas técnicas escaláveis com mais de 6 anos de experiência em análise de negócios, requisitos (Scrum) e liderança de equipes, traduzindo regras complexas em software eficiente, como no redesenho de processo que reduziu o prazo médio de julgamento de 90 para 30 dias. <strong>Inglês fluente.</strong>',
       stats: [
         { value: 8, prefix: '~', suffix: ' anos', label: 'na Prefeitura de BH, de analista a desenvolvedor' },
         { value: 15, label: 'pessoas na equipe multidisciplinar que liderei' },
